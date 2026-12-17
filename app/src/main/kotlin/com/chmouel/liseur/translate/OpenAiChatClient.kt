@@ -381,7 +381,11 @@ internal object OpenAiChat {
         val output = item?.optJSONArray("output_modalities")
             ?: item?.optJSONObject("architecture")?.optJSONArray("output_modalities")
         if (output != null) return (0 until output.length()).any { output.optString(it).equals("text", ignoreCase = true) }
-        when (item?.optString("type")?.lowercase()) {
+        val type = item?.optString("type")?.lowercase()
+        // AI/ML API types a model by the endpoint that serves it, and lists
+        // the same id once per endpoint: only the chat one is spoken to here.
+        if (type != null && '/' in type) return type.endsWith("/chat-completions")
+        when (type) {
             "chat", "language", "code" -> return true
             "image", "embedding", "moderation", "rerank", "audio", "transcribe", "video" -> return false
         }

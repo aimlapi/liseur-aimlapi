@@ -36,6 +36,7 @@ internal object SpeechServerPresets {
         SpeechServerPreset(R.string.speech_preset_openai, "https://api.openai.com/v1", keyUrl = "https://platform.openai.com/api-keys"),
         SpeechServerPreset(R.string.speech_preset_deepinfra, "https://api.deepinfra.com/v1/openai", keyUrl = "https://deepinfra.com/dash/api_keys"),
         SpeechServerPreset(R.string.speech_preset_openrouter, "https://openrouter.ai/api/v1", keyUrl = "https://openrouter.ai/settings/keys"),
+        SpeechServerPreset(R.string.speech_preset_aimlapi, "https://api.aimlapi.com/v1", keyUrl = "https://aimlapi.com/app/keys"),
         SpeechServerPreset(R.string.speech_preset_mistral, "https://api.mistral.ai/v1", keyUrl = "https://console.mistral.ai/api-keys"),
         SpeechServerPreset(R.string.speech_preset_groq, "https://api.groq.com/openai/v1", keyUrl = "https://console.groq.com/keys"),
         SpeechServerPreset(R.string.speech_preset_together, "https://api.together.ai/v1", keyUrl = "https://api.together.xyz/settings/api-keys"),

@@ -557,6 +557,20 @@ class OpenAiChatClientTest {
     }
 
     @Test
+    fun `a model typed by its endpoint is kept only for chat completions`() {
+        // AI/ML API lists an id once per endpoint that serves it.
+        val list = """{"object":"list","data":[
+            {"id":"minimax/minimax-m4","type":"anthropic/messages"},
+            {"id":"minimax/minimax-m4","type":"openai/chat-completions"},
+            {"id":"google/veo-4","type":"internal/video-generations/submit"},
+            {"id":"google/lyria-4","type":"internal/audio-generations/submit"},
+            {"id":"openai/gpt-6.3-astra","type":"openai/responses/submit"},
+            {"id":"flux/schnell","type":"openai/image-generations"}
+        ]}"""
+        assertEquals(listOf(TextModel("minimax/minimax-m4")), OpenAiChat.textModels(list))
+    }
+
+    @Test
     fun `a listed price is kept per million tokens, and a partial or varying one is dropped`() {
         val list = """{"data":[
             {"id":"paid","pricing":{"prompt":"0.00000015","completion":"0.0000006"}},

@@ -1,6 +1,8 @@
 package com.chmouel.liseur.tts
 
+import com.chmouel.liseur.R
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -33,6 +35,27 @@ class SpeechServerPresetsTest {
         assertNull(SpeechServerPresets.matching("http://api.together.ai/v1"))
         assertNull(SpeechServerPresets.matching("http://api.deepinfra.com/v1/openai"))
         assertNull(SpeechServerPresets.matching("not an address"))
+    }
+
+    @Test
+    fun aimlApiIsOfferedAndItsKeyIsKeptForItsOwnServerOnly() {
+        val aimlApi = SpeechServerPresets.all.single { it.name == R.string.speech_preset_aimlapi }
+        assertEquals("https://api.aimlapi.com/v1", aimlApi.url)
+        assertEquals("https://aimlapi.com/app/keys", aimlApi.keyUrl)
+        assertEquals("https://api.aimlapi.com:443", aimlApi.origin)
+        assertEquals(aimlApi, SpeechServerPresets.matching("https://API.aimlapi.com:443/v1/"))
+        assertEquals(aimlApi, SpeechServerPresets.matching("https://api.aimlapi.com"))
+        // A key typed for AI/ML API is kept by this origin, so it is never sent to a look-alike server.
+        listOf(
+            "http://api.aimlapi.com/v1",
+            "https://api.aimlapi.com:8443/v1",
+            "https://api.aimlapi.com.example.org/v1",
+            "https://evil-api.aimlapi.com/v1",
+            "https://aimlapi.com/v1",
+        ).forEach { address ->
+            assertNull(address, SpeechServerPresets.matching(address))
+            assertNotEquals(address, aimlApi.origin, ServerKeys.origin(OpenAiTts.baseUrl(address)!!))
+        }
     }
 
     @Test

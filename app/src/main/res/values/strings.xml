@@ -1557,6 +1557,7 @@
     <string name="speech_preset_openai" translatable="false">OpenAI</string>
     <string name="speech_preset_deepinfra" translatable="false">DeepInfra</string>
     <string name="speech_preset_openrouter" translatable="false">OpenRouter</string>
+    <string name="speech_preset_aimlapi" translatable="false">AI/ML API</string>
     <string name="speech_preset_mistral" translatable="false">Mistral</string>
     <string name="speech_preset_groq" translatable="false">Groq</string>
     <string name="speech_preset_together" translatable="false">Together AI</string>
